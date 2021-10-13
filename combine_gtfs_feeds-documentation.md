@@ -6,7 +6,7 @@ First clone the repository, then navigate to the root directory and enter the fo
 This will install combine_gtfs_feeds in your current python environment. 
 ## Command line arguments:
 Arguments:  
-`combine_gtfs_feeds <run> -g <input_dir> -s <service_date> -o <output_dir>`  
+`combine_gtfs_feeds <run> -g <gtfs_dir> -s <service_date> -o <output_dir>`  
 
 `combine_gtfs_feeds` is the entry point to the module.  
 
