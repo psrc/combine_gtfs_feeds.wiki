@@ -35,7 +35,7 @@ Example:
 `combine_gtfs_feeds run -g c:/gtfs_folder -s 20210914 -o c:/output_folder`  
 
 Notes:
-Some feeds have a file called frequency.txt, which is often used for trips that have regular headways. In this case, trips are not uniquely represented in trips.txt and stop_times.txt. Rather, one representative trip_id is used in trips.txt and stop_times.txt and the frequency of the representative trip is indicated in frequencies.txt. Using the information in frequencies.txt, combine_gtfs_feeds will create unique trips, which are included in trips.txt and stop_times.txt. The file frequencies.txt will not be included in the output. See more here:  
+Some feeds have a file called frequency.txt, which is often used for trips that have regular headways. In such cases, individual trips for routes specified in frequency.txt are not uniquely represented in trips.txt and stop_times.txt. Instead, one representative trip_id is used in trips.txt and stop_times.txt and the frequency of the representative trip is indicated in frequencies.txt. For analytical work involving transit service, it is convenient to have the schedule pattern represented in one way. So, using the information in frequencies.txt, combine_gtfs_feeds will create unique trips, which are included in trips.txt and stop_times.txt. The file frequencies.txt will not be included in the output. See more here:  
 https://developers.google.com/transit/gtfs/reference#frequenciestxt
 
 Both calendar.txt and calendar_dates.txt can be used in different ways to define service. We feel that we have captured the different ways that an agency might use these two files, but please notify us by creating an issue if this is not the case. 
