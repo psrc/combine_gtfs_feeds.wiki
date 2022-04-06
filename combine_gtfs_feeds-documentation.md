@@ -1,5 +1,5 @@
 # Overview
-combine_gtfs_feeds is a command line tool to combine multiple gtfs feeds into a single feed/dataset. The main purpose of combine_gtfs_tools is to be able work from one GTFS feed when performing transit service analysis for a particular geographic location. The Puget Sound region, for example, has 7 different transit agencies and each publish their own GTFS feed. We (PSRC) use GTFS for lots of analytical, mapping and network modeling applications. For example, we may need to find all the transit stops in the region that have frequent service and then determine the population or number of jobs within a certain distance from those stops. We often rely on other python packages to do this work, but starting from one unified GTFS feed for the region makes this process a lot easier.   
+combine_gtfs_feeds is a tool to combine multiple gtfs feeds into a single feed/dataset. This package can be run as a command line tool in the prompt or as a python library that will provide access to the merged feed as pandas DataFrames. The main purpose of combine_gtfs_tools is to be able work from one GTFS feed when performing transit service analysis for a particular geographic location. The Puget Sound region, for example, has 7 different transit agencies and each publish their own GTFS feed. We (PSRC) use GTFS for lots of analytical, mapping and network modeling applications. For example, we may need to find all the transit stops in the region that have frequent service and then determine the population or number of jobs within a certain distance from those stops. We often rely on other python packages to do this work, but starting from one unified GTFS feed for the region makes this process a lot easier.   
 ## Installation
 Enter the following in a command prompt:  
 `pip install combine-gtfs-feeds`  
@@ -28,11 +28,12 @@ Arguments:
   * agency.txt
   * run_log.txt
 
-
-  
-
 Example:  
 `combine_gtfs_feeds run -g c:/gtfs_folder -s 20210914 -o c:/output_folder`  
+
+## Using as a Python library:
+Import the library:  
+`from combine_gtfs_feeds import cli`
 
 Notes:
 Some feeds have a file called frequency.txt, which is often used for trips that have regular headways. In such cases, individual trips for routes specified in frequency.txt are not uniquely represented in trips.txt and stop_times.txt. Instead, one representative trip_id is used in trips.txt and stop_times.txt and the frequency of the representative trip is indicated in frequencies.txt. For analytical work involving transit service, it is convenient to have the schedule pattern represented in one way. So, using the information in frequencies.txt, combine_gtfs_feeds will create unique trips, which are included in trips.txt and stop_times.txt. The file frequencies.txt will not be included in the output. See more here:  
