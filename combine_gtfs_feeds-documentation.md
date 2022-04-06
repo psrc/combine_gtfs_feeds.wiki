@@ -33,9 +33,19 @@ Example:
 
 ## Using as a Python library:
 Import the library:  
-`from combine_gtfs_feeds import cli`
+`from combine_gtfs_feeds import cli`  
 
-Notes:
+Use the following command:  
+`cli.run.combine(gtfs_dir, service_date, output_path)`  
+
+This will return an instance of the Combined_GTFS class, where each merged GTFS file is available as a pandas DataFrame via class instance properties like **.trips_df**. The class also includes a method to export the files, called `export_feed`.  
+
+Here is an example:    
+`merged_gtfs = cli.run.combine(gtfs_dir, service_date, output_path)`  
+`merged_gtfs.routes_df.head()`    
+`merged_gtfs.export_feed(dir)`  
+  
+## Notes:
 Some feeds have a file called frequency.txt, which is often used for trips that have regular headways. In such cases, individual trips for routes specified in frequency.txt are not uniquely represented in trips.txt and stop_times.txt. Instead, one representative trip_id is used in trips.txt and stop_times.txt and the frequency of the representative trip is indicated in frequencies.txt. For analytical work involving transit service, it is convenient to have the schedule pattern represented in one way. So, using the information in frequencies.txt, combine_gtfs_feeds will create unique trips, which are included in trips.txt and stop_times.txt. The file frequencies.txt will not be included in the output. See more here:  
 https://developers.google.com/transit/gtfs/reference#frequenciestxt
 
