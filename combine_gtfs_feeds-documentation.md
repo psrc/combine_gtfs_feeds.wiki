@@ -31,7 +31,7 @@ Arguments:
 Example:  
 `combine_gtfs_feeds run -g c:/gtfs_folder -s 20210914 -o c:/output_folder`  
 
-## Using as a Python library:
+## As a Python library:
 Import the library:  
 `from combine_gtfs_feeds import cli`  
 
