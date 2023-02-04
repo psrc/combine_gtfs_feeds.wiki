@@ -43,7 +43,7 @@ This will return an instance of the Combined_GTFS class, where each merged GTFS 
 Here is an example:    
 `merged_gtfs = cli.run.combine(gtfs_dir, service_date, output_path)`  
 `merged_gtfs.routes_df.head()`    
-`merged_gtfs.export_feed(dir)`  
+`merged_gtfs.export_feed()`  
   
 ## Notes:
 Some feeds have a file called frequency.txt, which is often used for trips that have regular headways. In such cases, individual trips for routes specified in frequency.txt are not uniquely represented in trips.txt and stop_times.txt. Instead, one representative trip_id is used in trips.txt and stop_times.txt and the frequency of the representative trip is indicated in frequencies.txt. For analytical work involving transit service, it is convenient to have the schedule pattern represented in one way. So, using the information in frequencies.txt, combine_gtfs_feeds will create unique trips, which are included in trips.txt and stop_times.txt. The file frequencies.txt will not be included in the output. See more here:  
